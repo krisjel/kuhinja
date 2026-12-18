@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuhinja stan 11</title>
+<meta name="claude:search" content="Koncept male kuhinje u obliku slova L, sa mint frontovima (boja se može birati), hrastovom radnom pločom, mat crnim ručkama u retro stilu, staklenom vitrinom sa crnom rešetkom i visokim elementom sa pećnicom i mikrotalasnom u visini struka. Sadrži interaktivni 3D model sa šest uglova pogleda i dnevnom ili večernjom rasvjetom, tlocrt, izglede zidova, materijale, plan rasvjete i specifikaciju elemenata. Izgleda kao prezentacija studija za dizajn enterijera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ed,#111915);--ink:light-dark(#1b2823,#e7eee9);--mut:light-dark(#4b5a53,#a8b8b0);--card:light-dark(#fffdf9,#18221e);--line:light-dark(#dcd4c4,#2d3b35);--mint:light-dark(#bfe0d0,#1c372e);--mint2:light-dark(#a6d1bc,#285244);--deep:light-dark(#245c48,#a6dcc3);--oak:light-dark(#ece0cb,#262019);--brass:light-dark(#8a6526,#dcb46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 .45em;max-width:26ch}
+h3{font-size:19px;margin:0 0 .25em}
+p{margin:.5em 0;max-width:68ch}
+ul{margin:.4em 0;padding-left:1.1em}li{margin:.35em 0;max-width:68ch}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--mint)}
+.sub{color:var(--deep);font-weight:500;margin:0 0 .7em}
+.lead{font-size:clamp(17px,1.6vw,19px);margin-top:.8em}
+.viewer{position:relative;height:clamp(320px,62vh,660px);margin-top:24px;border-radius:16px;overflow:hidden;background:#e7e2d8}
+#c3{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#33413b;padding:16px;text-align:center;pointer-events:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;margin-top:14px}
+.ctrl>div{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15.5px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:15.5px}.pick input[type=color]{width:52px;height:44px;padding:3px;border:1.5px solid var(--deep);border-radius:10px;background:transparent;cursor:pointer}.pick input[type=text]{font:inherit;font-size:15.5px;width:7.5em;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--deep);background:var(--card);color:var(--ink)}.pick input[aria-invalid=true]{border-color:#c0392b}
+.hint{color:var(--mut);font-size:14.5px;margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:28px}
+.figs b{display:block;font-size:clamp(34px,4vw,46px);font-weight:500;line-height:1.05;color:var(--deep)}
+.figs span{font-size:15.5px}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15.5px}
+nav.scroll a:hover{background:var(--mint)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.alt{background:var(--oak)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.dw{overflow-x:auto;border-radius:14px}
+.drw{display:block;width:100%;min-width:640px;height:auto;background:#fbf8f2;border-radius:14px}
+.drw.el{min-width:560px}
+.els{display:grid;gap:28px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}.els figure{max-width:680px}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:15px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0 10px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.opt.rec{background:var(--mint2);border-color:var(--deep)}
+.opt p{font-size:15.5px;margin:.2em 0 .6em}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:15px;margin-top:6px}
+.bar .tr{display:block;height:12px;border-radius:6px;background:color-mix(in srgb,var(--deep) 16%,transparent)}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--deep)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 36px;margin-top:10px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 22px}
+.steps li{margin:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15.5px}
+.steps li+li::before{content:"→ ";color:var(--brass)}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.chip{height:120px;border-radius:12px;background-size:cover;border:1px solid var(--line);margin-bottom:10px}
+.chip.mint{background:var(--front,#a6d1bc);box-shadow:inset 0 0 0 16px var(--front,#a6d1bc),inset 0 0 0 18px color-mix(in srgb,var(--front,#a6d1bc) 80%,#000)}
+.chip.hw{background:radial-gradient(circle at 30% 50%,#1e2022 0 13px,transparent 14px),linear-gradient(#1e2022,#1e2022) 68% 50%/30% 9px no-repeat,var(--front,#a6d1bc)}
+.chip.grid{position:relative;background:var(--front,#a6d1bc)}.chip.grid::after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:64px;transform:translateX(-50%);border:4px solid #1e2022;background:linear-gradient(90deg,transparent calc(50% - 2px),#1e2022 0 calc(50% + 2px),transparent 0),linear-gradient(transparent calc(33.3% - 1.5px),#1e2022 0 calc(33.3% + 1.5px),transparent 0 calc(66.7% - 1.5px),#1e2022 0 calc(66.7% + 1.5px),transparent 0),#dccdb0}
+.chip.cer{background:#e2d8c5}
+.chip.blk{background:linear-gradient(135deg,#30353a,#0d0e10)}
+.chip.wall{background:#efebe4}
+.sws p{font-size:15.5px;margin:.2em 0}
+.layers{display:grid;gap:14px}
+.layers div{border-top:1px solid var(--line);padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--mint);border-radius:999px;padding:6px 14px;font-size:15px}
+.hts{display:grid;gap:10px;margin:14px 0}
+.ht{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:15.5px}
+.ht i{display:block;height:14px;border-radius:7px;background:var(--deep)}
+.ht.p i{background:var(--brass)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut)}
+td:first-child{font-weight:500;color:var(--deep)}
+footer{color:var(--mut);font-size:14.5px}
+.drw text{font-family:Jost,"Century Gothic",sans-serif;fill:#25312c}
+.drw .sec{fill:#3d4a45}.drw .wl{fill:#f0ece4}.drw .par{fill:#ead9bd}.drw .flr{fill:#ede6da}
+.drw .fr{fill:var(--front,#a6d1bc);stroke:color-mix(in srgb,var(--front,#a6d1bc) 50%,#000);stroke-width:.4}.drw .in{fill:none;stroke:color-mix(in srgb,var(--front,#a6d1bc) 62%,#000);stroke-width:.4}
+.drw .wt{fill:#d8bd93;stroke:#8c6b3e;stroke-width:.4}.drw .ap{fill:#17191b}.drw .apw{fill:#3a3f44}
+.drw .cer{fill:#fdfcf9;stroke:#8e9894;stroke-width:.5}.drw .tl{fill:url(#tp)}.drw .pl{fill:color-mix(in srgb,var(--front,#a6d1bc) 84%,#000);stroke:color-mix(in srgb,var(--front,#a6d1bc) 50%,#000);stroke-width:.3}
+.drw .st,.drw .stc{fill:#c9cdd0;stroke:#7c8287;stroke-width:.3}.drw .cut{fill:#e2ece6;stroke:#4d7a67;stroke-width:.4;stroke-dasharray:1.5 1}
+.drw .br{fill:#1e2022}.drw .brl{fill:none;stroke:#1e2022;stroke-width:1.1;stroke-linecap:round}.drw .gbk{fill:#1e2022}.drw .gls{fill:#dccdb0}.drw .frs{fill:#e3e6e1}.drw .mir{fill:#dfe8ec;stroke:#8f9ca3;stroke-width:.4}.drw .msh{fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:round}.drw .mirl{stroke:#7fa3b3;stroke-width:1.6}
+.drw .dl{stroke:#56645e;stroke-width:.5;fill:none}.drw .dt{font-size:10.5px}.drw .tx{font-size:11px}.drw .tiny{font-size:9px}.drw .edt{font-size:7.5px}
+.drw .tg circle,.drw .etg circle{fill:#fff;stroke:#245c48;stroke-width:.7}.drw .tg text{font-size:10px;font-weight:500;fill:#245c48}.drw .etg text{font-size:6.5px;font-weight:500;fill:#245c48}
+.drw .skt{fill:#fff;stroke:#1f2b27;stroke-width:.5}.drw .hid{stroke-dasharray:1.2 .8}
+.drw .led{stroke:#e39a2d;stroke-width:3;fill:none;stroke-linecap:round}.drw .ledl{stroke:#e39a2d;stroke-width:1.2;fill:none}
+.drw .pll{stroke:#e39a2d;stroke-width:1.4;stroke-dasharray:4 3;fill:none}.drw .lt{fill:#ffe1a8;stroke:#a86a14;stroke-width:.8}.drw .ltx{stroke:#a86a14;stroke-width:.8}
+.drw .tri{fill:none;stroke:#b7791f;stroke-width:1;stroke-dasharray:4 3}.drw .tri2{fill:#8a5a12}
+.drw .gh{fill:#e6e0d4;stroke:#b3ab9d;stroke-width:.4}.drw .up{fill:none;stroke:#4d7a67;stroke-width:.7;stroke-dasharray:4 3}
+.drw .ln{fill:none;stroke:#4d7a67;stroke-width:.5}.drw .snk{fill:#e8dfcf;stroke:#8e8572;stroke-width:.5}.drw .acc{fill:none;stroke:#2f5d4a;stroke-width:.8;stroke-dasharray:2 1.6}.drw .sw{fill:none;stroke:#7a8680;stroke-width:.6;stroke-dasharray:3 2}
+.drw .ring{fill:none;stroke:#7c8287;stroke-width:.8}.drw .rgl{fill:none;stroke:#8d9297;stroke-width:.45}.drw .ohl{stroke:#3a3f44;stroke-width:.3}.drw .ohd{stroke:#55595e;stroke-width:1.4;stroke-linecap:round}.drw .okn{fill:#2b2e31;stroke:#6b7075;stroke-width:.3}.drw .dsp{fill:#bfe0ff}.drw .open{fill:none;stroke:#7a8680;stroke-width:.6;stroke-dasharray:3 2}
+.drw .vk{fill:#f6e3d9;stroke:#8c4a2f;stroke-width:.6}.drw .duct{fill:none;stroke:#8c4a2f;stroke-width:.8;stroke-dasharray:3 2}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tp" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#f4eee2"/><path d="M0 7.5H15M0 0H15M0 0V7.5M7.5 7.5V15" stroke="#cdbfa6" stroke-width=".35"/></pattern></defs></svg>
+
+<header class="band hero"><div class="wrap">
+<p class="sub">Stan 11 · kuhinja 175 × 255 cm · koncept enterijera</p>
+<h1>Mint kuhinja sa hrastom, u niši od 4,40 m²</h1>
+<p class="lead">Kuhinja je u obliku slova L, uz dva zida. Ugradni frižider stoji uz zidić prema boravku, a do njega su mašina za suđe i ugradni sudoper. U uglu je ugaoni element sa vratima na oba zida, a indukcijska ploča sa širokim ladicama ispod i napa su skroz uz pregradu prema hodniku. U otvoru od 85 cm je visoki element sa pećnicom i mikrotalasnom u visini struka, i uska izvlačna ostava. U predsoblju su, od tog elementa do zida, ormar sa dvoja vrata i niša sa klupom za obuvanje i ogledalom. Ručke su mat crne, a gornji element do nape, na zidu koji se vidi iz boravka, je vitrina sa crnom rešetkom. Zidovi, vrata i otvori su kao na tlocrtu, a svijetla visina je 290 cm.</p>
+<div class="viewer" id="viewer"><canvas id="c3" aria-label="3D model kuhinje"></canvas><div id="msg">Učitavam 3D model…</div></div>
+<div class="ctrl">
+<div role="group" aria-label="Uglovi pogleda">
+<button id="v-boravak" data-v="boravak" aria-pressed="true">Iz boravka</button>
+<button id="v-presjek" data-v="presjek" aria-pressed="false">Pogled 3/4</button>
+<button id="v-hodnik" data-v="hodnik" aria-pressed="false">Iz hodnika</button>
+<button id="v-sudoper" data-v="sudoper" aria-pressed="false">Zid sa sudoperom</button>
+<button id="v-ploca" data-v="ploca" aria-pressed="false">Zid sa pločom</button>
+<button id="v-kolona" data-v="kolona" aria-pressed="false">Pećnica i mikrotalasna</button>
+<button id="v-odozgo" data-v="odozgo" aria-pressed="false">Odozgo</button>
+</div>
+<div>
+<button id="tEve" aria-pressed="false">Večernja rasvjeta</button>
+</div>
+</div>
+<div class="pick"><label for="cHex">Boja frontova (hex):</label><input type="color" id="cPick" value="#a6d1bc" aria-label="Izbor boje frontova"><input type="text" id="cHex" value="#a6d1bc" maxlength="7" spellcheck="false" autocomplete="off"><button id="cReset">Vrati mint</button></div>
+<p class="hint">Povucite za okretanje, točkić ili dva prsta za zum, desni klik ili dva prsta za pomjeranje.</p>
+<div class="figs">
+<div><b>95 cm</b><span>visina radne ploče, za osobu visoku 180 cm</span></div>
+<div><b>80–140 cm</b><span>pećnica u visini struka, bez saginjanja</span></div>
+<div><b>1,9 m</b><span>slobodne radne ploče, bez sudopera i ploče</span></div>
+<div><b>115 cm</b><span>prolaz između pećnice i frižidera</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sadržaj">
+<a href="#otvor">Pećnica u otvoru 85</a><a href="#raspored">Raspored</a><a href="#izgledi">Izgledi</a><a href="#materijali">Materijali</a><a href="#rasvjeta">Rasvjeta</a><a href="#ergonomija">Ergonomija</a><a href="#elementi">Elementi</a><a href="#instalacije">Instalacije</a><a href="#napomene">Napomene</a>
+</nav>
+
+<section class="band" id="otvor"><div class="wrap">
+<h2>Pećnica i mikrotalasna u visini struka, u otvoru od 85 cm</h2>
+<p>Pećnica je izašla ispod ploče i sa ugradnom mikrotalasnom je u visokom elementu V2, u otvoru od 85 cm, uz pregradu. Pored njega, prema boravku, je uska izvlačna ostava od 25 cm. Frižider je ostao uz zidić. Element u otvoru je dubok 60 cm. Front mu je u ravni sa pregradom, pa u kuhinji ništa ne viri, a 50 cm elementa je u hodniku.</p>
+<div class="opts" id="opts"></div>
+<div class="cols">
+<div><h3>Šta dobijate</h3><ul>
+<li>Pećnica je na 80–140 cm, oko visine lakta. Pleh se vadi bez saginjanja.</li>
+<li>Preko puta pećnice, jedan korak dalje, je radna ploča iznad mašine za suđe, za vruće posude.</li>
+<li>Mikrotalasna je na 140–178 cm, ispod visine ramena, pa se vruća posuda vadi bez podizanja ruku.</li>
+<li>Ispod ploče su tri ladice od 70 cm, za lonce i tave.</li>
+<li>Frižider ostaje gdje je bio, a predsoblje dobija tri mat crne vješalice, ormar i klupu za obuvanje sa ogledalom.</li>
+</ul></div>
+<div><h3>Šta gubite</h3><ul>
+<li>Ostava od 0,9 m³ postaje uska izvlačna ostava od oko 0,3 m³. Usisivač se seli u ormar u predsoblju, a daska za peglanje i džoger nemaju stalno mjesto.</li>
+<li>Prolaz između pećnice i frižidera je 115 cm. Kad su vrata pećnice spuštena, ostaje oko 65 cm.</li>
+<li>Hodnik se na dužini od 85 cm sužava sa 150 na 100 cm.</li>
+<li>Odmah pored pećnice nema radne ploče, pa se vruć pleh nosi preko prolaza.</li>
+<li>Treba posebno kolo za pećnicu do elementa u otvoru, koji nema zid iza sebe.</li>
+</ul>
+<h3 style="margin-top:14px">Unutrašnjost</h3>
+<p>V2, odozdo: dvije ladice za plehove, pećnica i mikrotalasna. Uska ostava O1 ima izvlačni okvir sa pet korpi, za flaše, ulje, začine i konzerve, do visine mikrotalasne. Iznad oba, cijelom širinom otvora od 85 cm, je klapna koja se podiže, a iznad nje, u visini ostalih gornjih elemenata, ormarić sa dvoja vrata.</p></div>
+</div>
+<div class="cols" style="margin-top:18px">
+<div><h3>Predsoblje: ormar i klupa za obuvanje</h3>
+<p>Uz pregradu, od elementa V2 do zida sa ulaznim vratima, ide ugradni blok dug 170 cm i dubok 40 cm. Front mu je 10 cm iza leđa elementa V2, pa je hodnik uz ormar širok 110 cm, a kod elementa V2 100 cm. Vrata ormara do V2 idu na šarke koje ne izlaze van boka (sa nultim izlazom), pa se otvaraju uz leđa V2. Blok je podijeljen na dva jednaka dijela od 85 cm. Uz V2 je ormar H1 sa dvoja vrata od 42,5 cm. Do zida je niša H2 za obuvanje: klupa sa hrastovim sjedištem na 49 cm koje se podiže, sa jednim velikim prostorom za cipele ispod, iznad nje ogledalo 70 × 140 cm, a gore su dva ormarića. LED profil ispod ormarića osvjetljava ogledalo i klupu. Svi frontovi su u istoj boji i sa istim retro okvirom kao kuhinja.</p>
+<p>Ulazna vrata se otvaraju prema ormaru i niši. Na podu ide graničnik, pa se vrata zaustave par centimetara prije fronta, na oko 85°, i kvaka ne udara u vrata ormara.</p>
+<p>U ormaru H1 je gore polica za kape. Vješalica od oko 45 cm ne staje poprijeko u dubinu od 40 cm, pa ispod police idu dvije izvlačne šipke od leđa prema vratima, iza svakih vrata po jedna, za osam do deset jakni. Ispod jakni ostaje oko 95 cm visine za usisivač. Sjedište klupe je poklopac sa šarkama uz leđa niše. Podiže se za udubljenje u prednjoj ivici, a kad je otvoreno, ostaje ispod ogledala. Kočnice poklopca ga drže otvorenim i spuštaju ga polako. Ispod je jedan prostor od oko 83 × 36 × 30 cm, za osam do deset pari cipela u dva reda. Daska za peglanje i džoger ovdje više nemaju mjesta.</p></div>
+
+</div>
+</div></section>
+
+<section class="band alt" id="raspored"><div class="wrap">
+<h2>Raspored: sve je na jedan do dva koraka</h2>
+<ol class="steps"><li>Frižider</li><li>Pranje</li><li>Priprema u uglu</li><li>Kuhanje uz pregradu</li><li>Pečenje u koloni V2</li></ol>
+<div class="grid2">
+<figure><div class="dw" id="plan"></div><figcaption>Tlocrt. Mjere su u cm. Isprekidana linija označava gornje elemente dubine 35 cm.</figcaption></figure>
+<div>
+<p>Uz lijevi zid su, od zidića prema uglu: frižider u visokom elementu (V1), mašina za suđe (D1) i sudoper (S1). Radna ploča u uglu je glavna radna površina. Element sudopera je širok 50 cm i ima jedna vrata. Ispod ugla je ugaoni element K1 u obliku slova L, sa jednim vratima na lijevom zidu i jednim na zidu prema hodniku zgrade. Oba se otvaraju od ugla, pa se u ugao ulazi sa obje strane (isprekidane strelice). Do njega su, skroz uz pregradu prema hodniku, indukcijska ploča i tri ladice od 70 cm ispod nje (P1). U otvoru od 85 cm su visoki element sa pećnicom i mikrotalasnom (V2), uz pregradu, i uska izvlačna ostava (O1), prema boravku.</p>
+<p>Napa je ugrađena u gornji element iznad ploče (N1), takođe skroz uz pregradu. Bok pregrade pored ploče je obložen pločicama, od radne ploče do gornjih elemenata. Lijevo od ploče je oko 1,45 m radne ploče za pripremu, preko ugla. Odvod nape ide kroz gornji red elemenata do ventilacionog kanala u uglu (VK).</p>
+<p>Gornji elementi prate donje, pa su spojevi vrata u istoj liniji: G1 je iznad mašine za suđe, G2 iznad sudopera, ugaoni G3 iznad ugla, vitrina G4 od 40 cm iznad vrata ugaonog elementa K1, a N1 od 70 cm iznad ploče i ladica. U uglu su harmonika vrata, pa nema dvoja vrata sa šarkama u samom uglu koja bi se sudarala.</p>
+<p>Radni trougao frižider – sudoper – ploča ima oko 4,6 m, mjereno između središta uređaja. Krakovi su kratki, kako i treba u maloj kuhinji. Pećnica je van trougla, preko puta mašine za suđe.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="izgledi"><div class="wrap">
+<h2>Izgledi zidova</h2>
+<div class="els">
+<figure><div class="dw" id="elA"></div><figcaption>A · Lijevi zid: frižider, mašina za suđe, sudoper, vrata ugaonog elementa K1 i gornji elementi. Lijevo je presjek elemenata uz zid prema hodniku zgrade.</figcaption></figure>
+<figure><div class="dw" id="elB"></div><figcaption>B · Zid prema hodniku zgrade: lijevo, uz pregradu, ploča sa tri ladice od 70 cm ispod i napa iznad nje, pa vrata ugaonog elementa K1, vitrina G4 iznad njih i ugaoni gornji element G3. Desno je presjek elemenata uz lijevi zid. Pravougaonici su utičnice, isprekidani su skriveni u elementima.</figcaption></figure>
+<figure><div class="dw" id="elC"></div><figcaption>C · Desna strana: uska ostava i visoki element sa pećnicom i mikrotalasnom u otvoru od 85 cm, a iznad njih klapna cijelom širinom i ormarić sa dvoja vrata, pa pregrada prema hodniku sa krajem elementa ploče i bokom obloženim pločicama.</figcaption></figure>
+<figure><div class="dw" id="elD"></div><figcaption>D · Predsoblje: lijevo, do zida, niša H2 sa klupom za obuvanje, ogledalom i dva ormarića gore. Sjedište se podiže, a ispod je prostor za cipele. Desno su ormar H1 sa dvoja vrata i leđa elementa V2 sa tri vješalice.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band alt" id="materijali"><div class="wrap">
+<h2>Materijali: mint, topli hrast i krem tonovi</h2>
+<div class="sws">
+<div><div class="chip mint"></div><h3>Frontovi</h3><p>MDF u mat laku, pastelna mint. Glodani retro okvir širine 6,5 cm, sa urezom po unutrašnjoj ivici. Za polaznu nijansu uzmite NCS S 1020-G, a konačnu izaberite na lakiranom uzorku pod svjetlom od 3000 K. Druge boje probajte na vrhu stranice, u polju Boja frontova, upisom hex koda.</p></div>
+<div><div class="chip" id="sw-oak"></div><h3>Radna ploča</h3><p>Masivni hrast, lamelirani, debljine 4 cm. Obrađen uljem sa tvrdim voskom u tonu bež hrastovog parketa, ivica blago zaobljena. Ulje obnavljati jednom do dva puta godišnje.</p></div>
+<div><div class="chip" id="sw-tile"></div><h3>Zidna obloga</h3><p>Glazirana pločica 7,5 × 15 cm, topla bijela, sa blago neravnom površinom. Slaže se kao cigla, sa bež fugom, od radne ploče do gornjih elemenata (65 cm).</p></div>
+<div><div class="chip" id="sw-floor"></div><h3>Pod</h3><p>Porculanska pločica 60 × 60 cm, topla bež, mat i protuklizna (R10). Isti pod je u kuhinji i hodniku i mirno se nastavlja na parket.</p></div>
+<div><div class="chip hw"></div><h3>Ručke</h3><p>Mat crni metal u retro obliku: školjke od 96 mm na ladicama i mašini za suđe, dugmad Ø 30 mm na vratima i štangle na vratima frižidera i ostave, a u predsoblju štangle od 60 cm na ormaru. Uzmite praškasto lakirane (plastificirane) ručke, a ne farbane, jer bolje podnose habanje. Isti mat crni ton imaju slavina, okvir vitrine i vješalice, pa se okov veže sa crnim staklom uređaja.</p></div>
+<div><div class="chip grid"></div><h3>Vitrina G4</h3><p>Gornji element do nape, na zidu koji se vidi iz boravka, ide do vrha, kao i ostali gornji elementi, i ima jedna staklena vrata od 127 cm u tankom mat crnom aluminijumskom okviru, sa rešetkom 2 × 4 kao na starim prozorima, na tri šarke. Donja tri reda su od prozirnog stakla, a gornji od satiniranog, jer iza njega prolazi kanal nape. Unutrašnjost i police su u hrastovom dekoru, a police su u visini prečki, pa se njihove ivice skrivaju iza rešetke. Najviša polica je na oko 224 cm, na dohvat ruke. Uveče je osvjetljava LED traka od 2700 K. Kuhinja nema prozor, pa vitrina sa rešetkom iz boravka djeluje kao mali osvijetljen prozor.</p></div>
+<div><div class="chip cer"></div><h3>Sudoper i slavina</h3><p>Ugradni sudoper od granitnog kompozita, jedna kada, za element od 50 cm, u krem boji kao pločice. Obod naliježe preko hrastove ploče, pa voda ne ulazi u drvo. Slavina sa dvije ručke, tipa most, u mat crnoj boji, kao ručke.</p></div>
+<div><div class="chip blk"></div><h3>Uređaji</h3><p>Vaši Electrolux uređaji, svi u crnom staklu: indukcijska ploča 60 cm sa bridge zonom lijevo i dvije okrugle zone desno, pećnica 60 cm sa dva dugmeta i displejem, sada u visokom elementu, i ugradbena napa sa dvije LED lampe. Ugradnu mikrotalasnu 60 × 38 cm uzmite u crnom staklu, po mogućnosti iz iste serije kao pećnica. Frižider i mašina za suđe su potpuno ugradni, iza mint frontova.</p></div>
+<div><div class="chip wall"></div><h3>Zidovi i plafon</h3><p>Zidovi su topla bijela (NCS S 0502-Y), a plafon bijeli. Svijetla podloga vraća svjetlo u kuhinju koja nema prozor.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="rasvjeta"><div class="wrap">
+<h2>Rasvjeta u tri sloja, toplo bijelo svjetlo</h2>
+<div class="grid2">
+<figure><div class="dw" id="lplan"></div><figcaption>Plan rasvjete. Puna narandžasta linija je LED profil, a isprekidana LED traka u sokli.</figcaption></figure>
+<div class="layers">
+<div><h3>Opšta</h3><p>Dvije nadgradne cilindrične LED lampe na plafonu, Ø 8–10 cm, 10 W, 3000 K, CRI ≥ 90. Postavljene su 35–50 cm ispred frontova, tako da osoba ne baca sjenu na radnu ploču. Spušteni plafon nije potreban.</p></div>
+<div><h3>Radna</h3><p>Aluminijumski LED profil sa opal difuzorom ispod gornjih elemenata, ukupno oko 2,3 m, 3000 K, CRI ≥ 90, oko 10 W/m. Na radnoj ploči daje oko 500 lx. Iznad ploče svijetle dvije LED lampe u napi.</p></div>
+<div><h3>Ambijentalna</h3><p>LED traka od 2700 K u sokli, sa dimerom, služi kao noćno svjetlo i za večernju atmosferu. U vitrini G4 je kratka LED traka od 2700 K, na istom kolu kao sokla.</p></div>
+<div><h3>Upravljanje</h3><p>Prekidač sa tri kola stoji na zidiću prema boravku: plafon, radna rasvjeta i sokla sa vitrinom.</p>
+<div class="chips"><span>Kuhanje: sve 100 %</span><span>Večera: radna 30 %, sokla i vitrina 60 %</span><span>Noć: sokla 10 %</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="ergonomija"><div class="wrap">
+<h2>Mjere prilagođene osobi visokoj 180 cm</h2>
+<div class="grid2">
+<div><div class="hts" id="hts"></div><p style="color:var(--mut);font-size:15px">Visine su mjerene od gotovog poda. Lakat je izračunat približno, kao 63 % visine tijela.</p></div>
+<ul>
+<li>Radna ploča je na 95 cm, oko 15 cm ispod lakta, pa se radi bez savijanja leđa.</li>
+<li>Gornji elementi počinju 65 cm iznad radne ploče. To je dovoljno za napu iznad indukcije i za kućne aparate.</li>
+<li>Najviša polica u glavnim gornjim elementima je na oko 222 cm i dohvatljiva je bez stepenika. Gornji red, od 250 do 287 cm, služi za stvari koje se rijetko koriste.</li>
+<li>Pećnica je na 80–140 cm, pa joj je sredina oko visine lakta. Mikrotalasna je na 140–178 cm, a dno joj je ispod visine ramena (oko 147 cm).</li>
+<li>Prolaz između pećnice i frižidera je 115 cm, kao i dalje u kuhinji. Kad su vrata pećnice spuštena, ostaje oko 65 cm.</li>
+<li>Uz frižider je 45 cm za odlaganje, iznad mašine za suđe. Ista ploča služi i za vruće plehove iz pećnice, preko puta. Između sudopera i ploče je oko 1,45 m neprekinute radne ploče, preko ugla, pa se lonac sa ploče odlaže lijevo.</li>
+<li>Vrata frižidera se otvaraju prema zidiću, pa ne smetaju prolazu. Vrata pećnice se spuštaju u prolaz od 115 cm.</li>
+<li>Kod radne ploče na 95 cm niša za mašinu za suđe je visoka 91 cm. Zato birajte visoki (XXL) ugradni model od 45 cm ili mašinu podignite na postolje.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="elementi"><div class="wrap">
+<h2>Elementi i uređaji</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Oznaka</th><th>Element</th><th>Š × V × D (cm)</th><th>Sadržaj</th></tr></thead>
+<tbody>
+<tr><td>V1</td><td>Visoki element sa frižiderom</td><td>60 × 290 × 60</td><td>Ugradni kombinovani frižider, niša 178 cm. Iznad su dva reda ormarića, do plafona.</td></tr>
+<tr><td>D1</td><td>Mašina za suđe</td><td>45 × 78 × 58</td><td>Potpuno ugradna, visoki (XXL) model ili na postolju. Front je mint, sa školjkom.</td></tr>
+<tr><td>S1</td><td>Element sudopera</td><td>50 × 78 × 58</td><td>Ugradni sudoper za element od 50 cm i jedna vrata, sa šarkama uz mašinu za suđe i dugmetom prema uglu. Unutra su instalacije i kanta za otpad. Prema uglu je zatvoren.</td></tr>
+<tr><td>K1</td><td>Ugaoni element u obliku slova L</td><td>90 / 105 × 78 × 60</td><td>Jedna vrata na lijevom zidu (30 cm) i jedna na zidu prema hodniku zgrade (40 cm). Oba imaju šarke na strani dalje od ugla i otvaraju se od ugla, a dugmad su uz ugao. Kad su oba otvorena, ugao je dostupan sa dvije strane. Unutra je polica u obliku slova L za lonce, posude za pečenje i rezerve.</td></tr>
+<tr><td>P1</td><td>Ploča i ladičar ispod nje</td><td>70 × 78 × 58</td><td>Electrolux indukcijska ploča 60 cm sa bridge zonom, skroz uz pregradu. Ispod su tri ladice od 70 cm sa punim izvlačenjem i usporivačem: pribor, posuđe i lonci. Gornja je plića zbog ploče.</td></tr>
+<tr><td>G1, G2</td><td>Gornji elementi, lijevi zid</td><td>45 / 80 × 127 × 35</td><td>U dva reda. G1 je iznad mašine za suđe, sa jednim vratima. G2 je iznad sudopera i ugaonog elementa, sa dvoja jednaka vrata od 40 cm i dugmadima na spoju. Iznad sudopera je cjedilo za suđe.</td></tr>
+<tr><td>G3</td><td>Ugaoni gornji element</td><td>60 + 65 × 127 × 35</td><td>U obliku slova L, iznad ugla K1. Dvodijelna vrata (harmonika) od 25 i 30 cm spojena su šarkom i otvaraju cijeli ugao odjednom. Unutra su police u obliku slova L. U gornjem redu ugao krije kraj odvoda nape, a vrata služe za pristup klapni.</td></tr>
+<tr><td>G4, N1</td><td>Gornji elementi, zid prema hodniku</td><td>40 / 70 × 127 × 35</td><td>G4 je iznad vrata ugaonog elementa K1, N1 iznad ploče i ladica. U dnu N1, uz pregradu, je Electrolux ugradbena napa sa crnim staklom. Front N1 ide do dna elementa, kao kod ostalih. G4 je vitrina cijelom visinom, sa jednim staklenim vratima u crnom okviru sa rešetkom 2 × 4, na tri šarke. Gornji red je od satiniranog stakla i skriva kanal nape.</td></tr>
+<tr><td>V2</td><td>Visoki element sa pećnicom i mikrotalasnom, u otvoru</td><td>60 × 290 × 60</td><td>Odozdo: dvije ladice (13–80 cm), Electrolux pećnica 60 cm (80–140), ugradna mikrotalasna 60 × 38 (140–178). Iznad je, zajedno sa ostavom O1, gornji dio širok 85 cm: klapna 85 × 72 cm koja se podiže (178–250), sa dugmetom na sredini donje ivice, a iznad nje ormarić sa dvoja vrata od 42,5 cm (250–287), u visini ostalih gornjih elemenata. Front je u ravni sa pregradom, a 50 cm elementa je u hodniku, 10 cm ispred ormara H1.</td></tr>
+<tr><td>O1</td><td>Uska ostava, u otvoru</td><td>25 × 290 × 60</td><td>Izvlačni okvir sa pet korpi za flaše, ulje, začine i konzerve, do 178 cm. Iznad je zajednički gornji dio sa klapnom i ormarićem, kao kod V2.</td></tr>
+<tr><td>H1</td><td>Ormar u predsoblju</td><td>85 × 290 × 40</td><td>Dvoja vrata od 42,5 cm do 250 cm i dva ormarića iznad. Štangle od 60 cm, po jedna na svakim vratima, 8,5 cm od spoja, sa sredinom na 115 cm. Polica za kape, dvije izvlačne šipke od leđa prema vratima za jakne i mjesto za usisivač.</td></tr>
+<tr><td>H2</td><td>Niša za obuvanje</td><td>85 × 290 × 40</td><td>Klupa sa hrastovim sjedištem na 49 cm koje se podiže na kočnicama poklopca, sa udubljenjem za prste. Ispod je jedan prostor za cipele, oko 83 × 36 × 30 cm, a front je pun, bez ručke. Iznad je ogledalo 70 × 140 cm, bez okvira, sa LED profilom iznad, a gore su dva ormarića.</td></tr>
+<tr><td>Ploča</td><td>Radna ploča, masivni hrast</td><td>185 + 113 × 62 × 4</td><td>Ploča u obliku slova L, sa izrezom za sudoper.</td></tr>
+<tr><td>Obloga</td><td>Zidne pločice 7,5 × 15</td><td>oko 2,7 m²</td><td>Plus 10 % rezerve za rezanje.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="instalacije"><div class="wrap">
+<h2>Instalacije: struja, voda i ventilacija</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Mjesto</th><th>Priključak</th><th>Visina od poda</th></tr></thead>
+<tbody>
+<tr><td>Lijevi zid, uz V1</td><td>Dvostruka utičnica iznad radne ploče, oko 45 cm od sudopera</td><td>110 cm</td></tr>
+<tr><td>Ugao, zid prema hodniku</td><td>Dvostruka utičnica za aparat za kafu i kuhalo</td><td>110 cm</td></tr>
+<tr><td>Iznad K1</td><td>Dvostruka utičnica, 35 cm lijevo od ploče</td><td>110 cm</td></tr>
+<tr><td>Zid iza P1</td><td>Priključak indukcijske ploče: trofazni ili 32 A, prema uputstvu ploče. Donja ladica je zato malo kraća.</td><td>20 cm</td></tr>
+<tr><td>V2, iza ladica</td><td>Priključak pećnice, posebno kolo od 16 A ili prema uputstvu pećnice. Element nema zid iza sebe, pa kabl dolazi iz čela pregrade.</td><td>60 cm</td></tr>
+<tr><td>V2, iznad mikrotalasne</td><td>Utičnica za mikrotalasnu, iza klapne</td><td>190 cm</td></tr>
+<tr><td>Element sudopera</td><td>Utičnica za mašinu za suđe (ne iza mašine)</td><td>30 cm</td></tr>
+<tr><td>V1, iznad niše</td><td>Utičnica za frižider</td><td>200 cm</td></tr>
+<tr><td>N1 i G3, gornji red</td><td>Utičnica za napu i napajanje LED rasvjete</td><td>270 cm</td></tr>
+<tr><td>Niša H2, ispod ormarića</td><td>LED profil iznad ogledala, sa prekidačem ili senzorom pokreta, napajanje iz pregrade</td><td>248 cm</td></tr>
+<tr><td>Plafon</td><td>Dva izvoda za lampe</td><td>290 cm</td></tr>
+<tr><td>Zidić prema boravku</td><td>Prekidač sa tri kola, dimer za soklu</td><td>110 cm</td></tr>
+<tr><td>Lijevi zid, osa sudopera</td><td>Topla i hladna voda sa ventilima i odvod Ø 50, oko 115 cm od ugla, u osi sudopera. Na isti ventil i odvod spaja se i mašina za suđe.</td><td>50 cm</td></tr>
+<tr><td>Ugao, kanal VK</td><td>Odvod nape, prečnika kakav traži uputstvo nape (obično Ø 125 ili Ø 150), kroz gornji red elemenata, oko 1 m od nape do kanala, sa nepovratnom klapnom. Ako kanal nije za napu, napa radi na recirkulaciju sa ugljenim filterom.</td><td>oko 270 cm</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="napomene"><div class="wrap">
+<h2>Prije izrade</h2>
+<ul>
+<li>Sve mjere izmjerite na licu mjesta nakon malterisanja i postavljanja pločica, prije naručivanja elemenata.</li>
+<li>Ivice izreza za sudoper u hrastovoj ploči zaštitite uljem prije ugradnje, a obod sudopera zaptijte silikonom. Ploču oko sudopera redovno uljite.</li>
+<li>Prije ugradnje ventilacioni kanal u uglu treba da pregleda izvođač instalacija.</li>
+<li>Stolar treba da uzme mjere za ugradnju iz uputstava vaših Electrolux uređaja: niše pećnice i mikrotalasne, izrez u radnoj ploči za indukciju i otvor u dnu elementa N1 za napu. Ugradbena napa široka oko 52–54 cm staje u N1 od 70 cm, uz pregradu.</li>
+<li>U uputstvu pećnice provjerite da je dozvoljena ugradnja u visoki element i koliki otvor za ventilaciju traži. Mikrotalasnu uzmite kao ugradni model sa okvirom, a ne samostojeću.</li>
+<li>Klapna iznad V2 i O1 je visoka 72 cm, više od oko 60 cm koliko primaju standardni okovi za podizanje (npr. Blum Aventos HK top). Zato ide na gornje šarke i gasne amortizere sa graničnikom na oko 70°. Otvorena joj je donja ivica na oko 2,25 m, pa se dohvata sa poda. Ormarić iznad nje ima obična vrata, kao ostali gornji elementi.</li>
+<li>Element V2 u otvoru nema zid iza sebe. Stolar ga pričvršćuje za čelo pregrade, pod i plafon, a leđa prema hodniku zatvara punom pločom u boji frontova.</li>
+<li>Pećnica, ploča i mikrotalasna imaju odvojene priključke. Prije razvoda novih kola neka električar provjeri priključnu snagu stana.</li>
+<li>Ploča je skroz uz pregradu. U uputstvu ploče provjerite najmanji bočni razmak do zida, jer neki modeli traže 4–5 cm. Bok pregrade pored ploče mora biti obložen pločicama.</li>
+<li>Ormar H1 i niša H2 se pričvršćuju za pregradu i za element V2. Ogledalo se lijepi na leđa niše i ima zaštitnu foliju na poleđini. Prostor ispod klupe neka ima nekoliko otvora za provjetravanje prema sokli, da se cipele provjetravaju. Za ulazna vrata stavite podni graničnik.</li>
+<li>Vitrina G4 je do nape. Dok kuhate, neka napa radi, a staklo i crni okvir brišite kao ostale frontove, blagim sredstvom bez abraziva.</li>
+<li>Boje na ekranu su orijentacione, pa mint nijansu birajte na lakiranom uzorku.</li>
+<li>3D model je konceptualni prikaz u tačnim mjerama, a ne fotorealistični render.</li>
+</ul>
+<footer><p>Koncept kuhinje, stan 11 · tlocrt P = 4,40 m², O = 8,60 m · svijetla visina 290 cm</p></footer>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const st={eve:false};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- canvas textures (also used for swatches) ---------- */
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const rnd=seed=>{let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}};
+function woodC(o){
+ const w=1024,h=1024,c=cv(w,h),g=c.getContext('2d'),r=rnd(o.seed),rh=h/o.rows,b=o.base;
+ for(let i=0;i<o.rows;i++){
+  let x=-r()*w/o.len;
+  while(x<w){
+   const L=w/o.len*(.7+r()*.6),k=.9+r()*.17;
+   g.fillStyle=`rgb(${b[0]*k|0},${b[1]*k|0},${b[2]*k|0})`;g.fillRect(x,i*rh,L,rh);
+   for(let j=0;j<rh/2;j++){
+    const y0=i*rh+r()*rh,a=.04+r()*.09,amp=.6+r()*2.6,f=.004+r()*.018,ph=r()*6;
+    g.strokeStyle=`rgba(95,62,30,${a})`;g.lineWidth=.6+r()*1.3;g.beginPath();
+    for(let xx=x;xx<=x+L;xx+=8){const yy=y0+Math.sin(xx*f+ph)*amp;if(xx===x)g.moveTo(xx,yy);else g.lineTo(xx,yy)}
+    g.stroke();
+   }
+   g.fillStyle='rgba(80,55,30,.28)';g.fillRect(x,i*rh,1.5,rh);
+   x+=L;
+  }
+  g.fillStyle='rgba(80,55,30,.22)';g.fillRect(0,i*rh,w,1.2);
+ }
+ return c;
+}
+function tileC(){
+ const c=cv(512,512),g=c.getContext('2d'),r=rnd(21);
+ g.fillStyle='#d2c5ad';g.fillRect(0,0,512,512);
+ for(let row=0;row<8;row++){const off=row%2?64:0;
+  for(let i=-1;i<5;i++){const x=i*128+off,y=row*64,k=.965+r()*.05;
+   g.fillStyle=`rgb(${243*k|0},${237*k|0},${224*k|0})`;g.fillRect(x+2,y+2,124,60);
+   for(let j=0;j<7;j++){g.fillStyle=`rgba(255,255,255,${r()*.16})`;g.beginPath();g.ellipse(x+12+r()*104,y+10+r()*44,8+r()*28,4+r()*12,0,0,7);g.fill()}
+   g.fillStyle='rgba(120,100,70,.07)';g.fillRect(x+2,y+2,124,3);g.fillRect(x+2,y+2,3,60);
+  }}
+ return c;
+}
+function floorC(){
+ const c=cv(512,512),g=c.getContext('2d'),r=rnd(33);
+ g.fillStyle='#c9bba4';g.fillRect(0,0,512,512);
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){const k=.98+r()*.04;
+  g.fillStyle=`rgb(${229*k|0},${220*k|0},${205*k|0})`;g.fillRect(i*256+1.5,j*256+1.5,253,253);
+  for(let n=0;n<1100;n++){g.fillStyle=r()<.5?`rgba(150,128,98,${r()*.22})`:`rgba(255,255,255,${r()*.3})`;g.fillRect(i*256+3+r()*248,j*256+3+r()*248,1+r()*2.5,1+r()*2.5)}
+ }
+ return c;
+}
+const cWork=woodC({rows:30,len:2,base:[206,174,128],seed:5});
+const cParq=woodC({rows:12,len:2,base:[216,192,152],seed:9});
+const cTile=tileC(),cFloor=floorC();
+[['sw-oak',cWork],['sw-tile',cTile],['sw-floor',cFloor]].forEach(([id,c])=>{$(id).style.backgroundImage=`url(${c.toDataURL('image/jpeg',.86)})`});
+
+/* ---------- 2D drawings ---------- */
+function plan(L){
+ const R=(x,z,w,d,c)=>`<rect x="${x}" y="${z}" width="${w}" height="${d}" class="${c}"/>`;
+ const T=(x,z,t,c='tx',a='start')=>`<text x="${x}" y="${z}" class="${c}" text-anchor="${a}">${t}</text>`;
+ const dV=(x,z0,z1,t)=>`<path d="M${x} ${z0}V${z1}M${x-2.5} ${z0}h5M${x-2.5} ${z1}h5" class="dl"/>`+T(x-4,(z0+z1)/2+3.6,t,'dt','end');
+ const dH=(x0,x1,z,t)=>`<path d="M${x0} ${z}H${x1}M${x0} ${z-2.5}v5M${x1} ${z-2.5}v5" class="dl"/>`+(t?T((x0+x1)/2,z-2.5,t,'dt','middle'):'');
+ const tg=(x,z,t)=>`<g class="tg"><circle cx="${x}" cy="${z}" r="9"/><text x="${x}" y="${z+3.5}" text-anchor="middle">${t}</text></g>`;
+ let s=`<svg viewBox="-100 440 550 405" class="drw" role="img" aria-label="${L?'Plan rasvjete kuhinje':'Tlocrt kuhinje sa rasporedom elemenata'}">`;
+ s+=R(0,440,335,70,'par')+R(0,510,420,255,'flr');
+ const fc=L?'gh':'fr',wc=L?'gh':'wt';
+ s+=R(0,580,62,185,wc)+R(62,703,113,62,wc)+R(0,520,60,60,fc);
+ s+=R(175,510,60,25,fc)+R(175,535,60,60,fc)+R(185,595,40,85,fc)+R(185,680,40,85,wc);
+ if(!L){
+  s+=`<path d="M0 520L60 580M60 520L0 580M175 510L235 535M235 510L175 535M175 535L235 595M235 535L175 595M185 595L225 680M225 595L185 680" class="ln"/>`;
+  s+=`<rect x="7" y="628" width="50" height="44" rx="3" class="snk"/><rect x="11" y="632" width="42" height="36" rx="5" class="ln"/><circle cx="32" cy="650" r="2.5" class="ln"/>`;
+  s+=`<path d="M64 690Q48 700 42 724" class="acc"/><path d="M38.4 719.6L42 724L45.2 719.4" class="acc"/><path d="M85 702Q80 735 58 742" class="acc"/><path d="M63.2 738.4L58 742L63.9 744.4" class="acc"/>`;
+  s+=R(115.5,709,59,52,'ap')+[[131,746,10],[131,725,8]].map(([x,z,r])=>`<circle cx="${x}" cy="${z}" r="${r}" class="ring"/>`).join('');
+  s+=`<path d="M149 716V713H171V716M149 754V757H171V754M160 722V748M155 718L160 722L165 718M155 752L160 748L165 752" class="rgl"/>`;
+  s+=`<path d="M0 580H35V730H175" class="up"/>`;
+  s+=`<path d="M30 550L33 650L145 735Z" class="tri"/>`+T(66,628,'trougao ≈ 4,6 m','tx tri2');
+  s+=[[78,550,'V1'],[78,602,'D1'],[78,650,'S1'],[140,688,'P1'],[30,738,'K1'],[205,565,'V2'],[205,522.5,'O1'],[205,637.5,'H1'],[205,722.5,'H2']].map(a=>tg(...a)).join('')+`<path d="M188 687V757" class="mirl"/>`;
+  s+=dV(-38,520,580,'60')+dV(-38,580,625,'45')+dV(-38,625,675,'50')+dV(-38,675,705,'30')+dV(-38,705,765,'60')+dV(-72,520,765,'245');
+  s+=dH(0,60,812,'60')+dH(60,65,812,'')+dH(65,105,812,'40')+dH(105,175,812,'70')+dH(0,175,834,'175');
+  s+=dH(60,175,575,'115');
+  s+=dH(175,235,500,'60')+dH(235,335,530,'100');
+  s+=`<path d="M250 834H350M250 830v8M300 832v4M350 830v8" class="dl"/>`+T(300,827,'1 m','dt','middle');
+ }else{
+  s+=`<path d="M0 580H35V730H175" class="up"/>`;
+  s+=`<path d="M31 582V728M35 734H105" class="led"/><path d="M56 522V709H175" class="pll"/><path d="M190 685V760" class="led"/>`;
+  s+=[[95,575],[110,668]].map(([x,z])=>`<circle cx="${x}" cy="${z}" r="7" class="lt"/><path d="M${x-5} ${z}h10M${x} ${z-5}v10" class="ltx"/>`).join('');
+  s+=`<circle cx="135" cy="745" r="2.5" class="lt"/><circle cx="155" cy="745" r="2.5" class="lt"/>`;
+  s+=T(106,579,'LED 10 W')+T(121,672,'LED 10 W')+T(66,612,'LED ispod gornjih')+T(66,700,'LED u sokli')+T(145,760,'svjetlo nape','tiny','middle');
+  s+=R(24,499,12,8,'skt')+T(42,506,'prekidači, 3 kola');
+ }
+ s+=R(-25,440,25,355,'sec')+R(-25,765,255,30,'sec')+R(330,765,90,30,'sec')+R(0,510,60,10,'sec')+R(175,595,10,170,'sec')+R(335,440,20,155,'sec');
+ s+=`<path d="M230 765V665A100 100 0 0 1 330 765" class="sw"/>`+R(30,771,20,18,'vk')+T(40,783.5,'VK','tiny','middle');
+ s+=T(167,480,'dnevni boravak','tx','middle')+T(262,712,'hodnik','tx','middle')+T(280,816,'ulaz','tx','middle');
+ return s+'</svg>';
+}
+const Rr=(e0,e1,h0,h1,c)=>`<rect x="${e0}" y="${290-h1}" width="${e1-e0}" height="${h1-h0}" class="${c}"/>`;
+function hand(a){
+ if(!a)return '';const [t,e,h,x]=a,y=290-h;
+ if(t==='k')return `<circle cx="${e}" cy="${y}" r="1.6" class="br"/>`;
+ if(t==='b')return `<path d="M${e} ${y}V${290-x}" class="brl"/>`;
+ if(t==='c')return `<path d="M${e-4.8} ${y-1}q4.8 3.6 9.6 0" class="brl"/>`;
+ return `<path d="M${e} ${y}H${x}" class="brl"/>`;
+}
+function Fr(e0,e1,h0,h1,a){
+ const W=e1-e0,Hh=h1-h0;let s=Rr(e0+.2,e1-.2,h0+.2,h1-.2,'fr');
+ if(W>=16&&Hh>=16){const f=Math.max(4,Math.min(6.5,Math.min(W,Hh)/6));s+=Rr(e0+f,e1-f,h0+f,h1-f,'in')}
+ return s+hand(a);
+}
+function Gl(e0,e1,h0,h1){
+ const k=(e1-e0-6)/44,f=3,m=1.5,c=(e0+e1)/2,n=4,hy=(h1-h0-2*f)/n,b=[h0+1.8,h0+f+hy+.9,h0+f+2*hy+.9],ft=h0+f+3*hy;
+ let s=Rr(e0+.2,e1-.2,h0+.2,h1-.2,'gbk')+Rr(e0+f,e1-f,h0+f,h1-f,'gls')+Rr(e0+f,e1-f,ft,h1-f,'frs');
+ s+=[[29,47,0,3],[9.6,16.4,0,8],[18.2,23.8,0,5],[31.5,44.5,1,5],[7.4,14.6,1,7],[16.4,23.6,1,7],[34,42,2,9],[8.8,15.2,2,11],[17.8,24.2,2,8]].map(([a,z,r,t])=>Rr(e0+a*k,e0+z*k,Math.max(b[r],h0+f),b[r]+t,'cer')).join('');
+ s+=Rr(c-m/2,c+m/2,h0+f,h1-f,'gbk');
+ for(let i=1;i<n;i++){const h=h0+f+hy*i;s+=Rr(e0+f,e1-f,h-m/2,h+m/2,'gbk')}
+ return s;
+}
+const eT=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" class="edt" text-anchor="${a}">${t}</text>`;
+const eH=(e0,e1,h,t)=>{const y=290-h;return `<path d="M${e0} ${y}H${e1}M${e0} ${y-2}v4M${e1} ${y-2}v4" class="dl"/>`+(t?eT((e0+e1)/2,y-2,t):'')};
+const eL=(e,h,t)=>{const y=290-h;return `<path d="M${e} ${y}h7" class="dl"/>`+eT(e+9,y+2.6,t,'start')};
+const eG=(e,h,t)=>`<g class="etg"><circle cx="${e}" cy="${290-h}" r="6"/><text x="${e}" y="${292.3-h}" text-anchor="middle">${t}</text></g>`;
+const eS=(e,h,hid)=>`<rect x="${e-3.5}" y="${287.5-h}" width="7" height="5" rx="1" class="skt${hid?' hid':''}"/>`;
+const slab=(a,b)=>Rr(a,b,290,298,'sec')+Rr(a,b,-8,0,'sec');
+const sv=(vb,lab,body)=>`<svg viewBox="${vb}" class="drw el" role="img" aria-label="${lab}">${body}</svg>`;
+const levels=e=>[[0,'±0'],[13,'13'],[95,'95'],[160,'160'],[250,'250'],[290,'290']].map(([h,t])=>eL(e,h,t)).join('');
+function elA(){
+ let s=slab(-25,255)+Rr(0,245,0,290,'wl')+Rr(-25,0,0,290,'sec')+Rr(245,255,0,290,'sec');
+ s+=Rr(0,185,95,160,'tl')+Rr(60,245,0,13,'pl');
+ s+=Fr(185,245,13,85,['b',190,62,80])+Fr(185,245,85,191,['b',190,94,122])+Fr(185,245,191,250,['k',215,197])+Fr(185,245,250,287,['k',215,256])+Rr(185,245,287,290,'fr');
+ s+=Fr(140,185,13,91,['c',162.5,86]);
+ s+=Fr(90,140,13,91,['k',94,85])+Fr(60,90,13,91,['k',64,85]);
+ s+=Rr(62,185,91,95,'wt')+Rr(93,137,95,95.8,'snk');
+ s+=`<path d="M102 195V182H128V195M115 182V166" class="brl"/>`;
+ [[35,60,0],[60,100,96],[100,140,104],[140,185,144]].forEach(([a,b,k])=>{s+=Fr(a,b,160,250,k&&['k',k,166])+Fr(a,b,250,287,k&&['k',k,256])});
+ s+=Rr(35,185,287,290,'fr')+`<path d="M36 130.7H184" class="ledl"/>`;
+ s+=Rr(0,54,0,13,'cut')+Rr(0,60,13,91,'cut')+Rr(0,62,91,95,'wt')+Rr(0,35,160,290,'cut');
+ s+=eS(175,110)+eS(120,30,1)+eS(215,205,1);
+ s+=eG(215,140,'V1')+eG(162.5,50,'D1')+eG(115,40,'S1')+eG(75,40,'K1')+eG(162.5,205,'G1')+eG(100,205,'G2')+eG(47.5,205,'G3');
+ s+=eH(0,60,-14,'60')+eH(60,90,-14,'30')+eH(90,140,-14,'50')+eH(140,185,-14,'45')+eH(185,245,-14,'60')+eH(0,245,-28,'245');
+ return sv('-30 -14 322 340','Izgled A, lijevi zid',s+levels(258));
+}
+function elB(){
+ let s=slab(-10,200)+Rr(0,175,0,290,'wl')+Rr(-10,0,0,290,'sec')+Rr(175,200,0,290,'sec');
+ s+=Rr(0,175,95,160,'tl')+Rr(0,115,0,13,'pl');
+ s+=Fr(0,70,72,91,['c',35,86])+Fr(0,70,42,72,['c',35,66])+Fr(0,70,13,42,['c',35,36]);
+ s+=Fr(70,110,13,91,['k',106,85]);
+ s+=Rr(110,115,13,91,'fr')+Rr(0,113,91,95,'wt')+Rr(.5,59.5,95,96,'ap');
+ s+=Fr(0,70,160,250,['k',35,166])+Fr(0,70,250,287,['k',35,256])+Rr(3,57,159.5,160,'ap');
+ s+=Gl(70,110,160,287)+hand(['k',108.5,166]);
+ s+=Fr(110,140,160,250,['k',114,166])+Fr(110,140,250,287,['k',114,256])+Rr(0,140,287,290,'fr');
+ s+=`<path d="M71 130.7H139" class="ledl"/><path d="M30 28H129" class="duct"/><circle cx="135" cy="22" r="6" class="vk"/>`+eT(135,24.6,'VK');
+ s+=Rr(121,175,0,13,'cut')+Rr(115,175,13,91,'cut')+Rr(113,175,91,95,'wt')+Rr(141,175,160,290,'cut');
+ s+=eS(95,110)+eS(145,110)+eS(45,272,1)+eS(30,20,1)+eS(118,278,1);
+ s+=eG(90,57,'K1')+eG(10,57,'P1')+eG(90,205,'G4')+eG(35,205,'N1')+eG(125,205,'G3');
+ s+=eH(0,70,-14,'70')+eH(70,110,-14,'40')+eH(110,115,-14,'')+eH(115,175,-14,'60')+eH(0,175,-28,'175');
+ return sv('-16 -14 252 340','Izgled B, zid prema hodniku zgrade',s+levels(203));
+}
+function elC(){
+ let s=slab(-12,285)+Rr(85,255,0,290,'wl')+Rr(255,285,0,290,'sec');
+ s+=Rr(0,85,0,13,'pl');
+ s+=Fr(0,25,13,178,['b',12.5,95,135]);
+ s+=Fr(25,85,13,46.5,['c',55,41])+Fr(25,85,46.5,80,['c',55,74.5]);
+ s+=Rr(25.3,84.7,80.2,139.8,'ap')+Rr(31,79,87,122,'apw')+`<path d="M26 159.25H84" class="ohl"/><path d="M28 161.8H82" class="ohd"/><circle cx="38" cy="154.7" r="2" class="okn"/><circle cx="72" cy="154.7" r="2" class="okn"/>`+Rr(51.5,58.5,134.6,136.4,'dsp');
+ s+=Rr(25.3,84.7,140.2,177.8,'ap')+Rr(29,64,145,173,'apw')+Rr(72,79,166,168,'dsp')+`<circle cx="75.5" cy="135" r="2" class="okn"/>`;
+ s+=Fr(0,85,178,250,['k',42.5,184])+Fr(0,42.5,250,287,['k',38.5,256])+Fr(42.5,85,250,287,['k',46.5,256])+Rr(0,85,287,290,'fr')+eS(40,60,1)+eS(70,190,1)+eG(12.5,165,'O1')+eG(55,225,'V2');
+ s+=Rr(193,255,95,160,'tl')+Rr(201,255,0,13,'pl')+Rr(195,255,13,91,'fr')+Rr(193,255,91,95,'wt')+Rr(220,255,160,290,'fr');
+ s+=eH(0,25,-14,'25')+eH(25,85,-14,'60')+eH(85,255,-14,'170')+eH(0,255,-28,'255');
+ return sv('-14 -14 334 340','Izgled C, desna strana kuhinje',s+levels(288));
+}
+function elD(){
+ let s=slab(-30,255)+Rr(-30,0,0,290,'sec')+Rr(170,255,0,290,'fr');
+ s+=[235,212.5,190].map(e=>`<circle cx="${e}" cy="120" r="2" class="br"/>`).join('');
+ s+=Rr(0,170,0,13,'pl');
+ s+=Rr(0,85,45,250,'fr')+Rr(8,78,95,235,'mir')+`<path d="M16 150L46 100M16 180L38 145" class="msh"/>`+Rr(0,85,248,250,'fr')+`<path d="M5 41.6H80" class="ledl"/>`;
+ [[0,42.5,38.5],[42.5,85,46.5]].forEach(([a,b,h])=>{s+=Fr(a,b,250,287,['k',h,256])});
+ s+=Fr(0,85,13,45)+Rr(0,85,45,49,'wt')+Rr(32.5,52.5,45.6,47.4,'gbk');
+ s+=Fr(85,127.5,13,250,['b',119,85,145])+Fr(127.5,170,13,250,['b',136,85,145])+Fr(85,127.5,250,287,['k',123.5,256])+Fr(127.5,170,250,287,['k',131.5,256]);
+ s+=Rr(0,170,287,290,'fr')+eG(42.5,72,'H2')+eG(148.75,165,'H1')+eG(212.5,215,'V2');
+ s+=eH(0,85,-14,'85')+eH(85,170,-14,'85')+eH(170,255,-14,'85')+eH(0,255,-28,'255');
+ return sv('-34 -14 330 340','Izgled D, predsoblje sa ormarom',s+levels(262));
+}
+function drawings(){$('plan').innerHTML=plan(0);$('lplan').innerHTML=plan(1);$('elA').innerHTML=elA();$('elB').innerHTML=elB();$('elC').innerHTML=elC();$('elD').innerHTML=elD()}
+drawings();
+
+/* ---------- comparison and heights ---------- */
+const opts=[
+ {n:'Ranije: pećnica ispod ploče',d:'Frižider uz zidić, ostava od 40 cm u otvoru.',p:115,h:120,o:.9},
+ {n:'Sada: pećnica u otvoru',d:'Pećnica i mikrotalasna u V2 i uska ostava u otvoru, frižider uz zidić.',p:115,h:100,o:.3,rec:1}];
+const bar=(l,v,max,u)=>`<div class="bar"><span>${l}</span><span class="tr"><i style="width:${v/max*100}%"></i></span><span>${u}</span></div>`;
+$('opts').innerHTML=opts.map(o=>`<div class="opt${o.rec?' rec':''}"><h3>${o.n}</h3><p>${o.d}</p>${bar('Prolaz u kuhinji',o.p,115,o.p+' cm')}${bar('Hodnik',o.h,150,o.h+' cm')}${bar('Ostava',o.o,.9,String(o.o).replace('.',',')+' m³')}</div>`).join('');
+const hts=[['Sokla',13],['Pećnica, donji rub',80],['Radna ploča',95],['Lakat osobe od 180 cm',113,1],['Pećnica gore, mikrotalasna dolje',140],['Donji rub gornjih elemenata',160],['Mikrotalasna, gornji rub',178],['Najviša polica glavnih elemenata',222],['Vrh gornjeg reda',287],['Plafon',290]];
+$('hts').innerHTML=hts.map(([l,v,p])=>`<div class="ht${p?' p':''}"><span>${l}</span><span><i style="width:${v/290*100}%"></i></span><span>${v} cm</span></div>`).join('');
+
+/* ---------- 3D ---------- */
+function init3D(){
+ if(THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;
+ const host=$('viewer'),cvs=$('c3');
+ const R=new THREE.WebGLRenderer({canvas:cvs,antialias:true});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=new THREE.Scene();S.background=new THREE.Color(0xe7e2d8);
+ const cam=new THREE.PerspectiveCamera(56,1.6,2,8000);
+ const ctl=new THREE.OrbitControls(cam,cvs);
+ ctl.screenSpacePanning=true;ctl.minDistance=20;ctl.maxDistance=1500;ctl.maxPolarAngle=Math.PI*.98;
+ const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+ const an=R.capabilities.getMaxAnisotropy();
+ const TX=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=an;return t};
+ const M={};const mk=(n,o)=>M[n]=new THREE.MeshStandardMaterial(o);
+ mk('mint',{color:0xa6d1bc,roughness:.6});
+ mk('wall',{color:0xefebe4,roughness:.95});
+ mk('ceil',{color:0xf7f5f1,roughness:1});
+ mk('oak',{map:TX(cWork),roughness:.5});
+ mk('parq',{map:TX(cParq),roughness:.55});
+ mk('floor',{map:TX(cFloor),roughness:.45});
+ mk('tile',{map:TX(cTile),roughness:.16});
+ mk('black',{color:0x0d0e10,roughness:.1,metalness:.3});
+ mk('glass',{color:0x2b3035,roughness:.08,metalness:.4});
+ mk('steel',{color:0xc8cbce,roughness:.28,metalness:.9});
+ mk('cer',{color:0xf8f7f3,roughness:.12});mk('sink',{color:0xe2d8c5,roughness:.5});
+ mk('hw',{color:0x1a1b1d,roughness:.45,metalness:.45,side:THREE.DoubleSide});
+ mk('frame',{color:0x18191b,roughness:.5,metalness:.35});
+ mk('pane',{color:0xe9f0ee,roughness:.04,transparent:true,opacity:.14,depthWrite:false});
+ mk('frost',{color:0xe4e9e5,roughness:.55,transparent:true,opacity:.92});
+ mk('mirror',{color:0xd9e3e7,roughness:.16,metalness:.55});
+ mk('gap',{color:0x33413b,roughness:1});mk('door',{color:0x6d655d,roughness:.55});
+ mk('ring',{color:0x6a6f74,roughness:.4});
+ mk('dark',{color:0x1b1c1e,roughness:.35,metalness:.5});
+ mk('disp',{color:0x0b0c0d,emissive:0xd7ecff,emissiveIntensity:.7});
+ mk('red',{color:0x400000,emissive:0xff3020,emissiveIntensity:1.4});
+ mk('lamp',{color:0xf4f2ee,roughness:.6});
+ mk('led',{color:0xfff4e2,emissive:0xffdcaa,emissiveIntensity:.8});
+ mk('glow',{color:0xffffff,emissive:0xffe3b8,emissiveIntensity:.2});
+ if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
+
+ const H=290,PL=13,BT=91,WT=95,UB=160,UM=250,UT=287;
+ let cur;
+ const grp=()=>{cur=new THREE.Group();S.add(cur);return cur};
+ function worldUV(g,Sz,swap){
+  const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);let u,v;
+   if(Math.abs(n.getY(i))>.5){u=x/Sz;v=z/Sz;if(swap){const t=u;u=v;v=t}}
+   else if(Math.abs(n.getX(i))>.5){u=z/Sz;v=y/Sz}else{u=x/Sz;v=y/Sz}
+   uv.setXY(i,u,v);
+  }
+  uv.needsUpdate=true;
+ }
+ function box(x0,x1,y0,y1,z0,z1,m,o={}){
+  const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
+  g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+  if(o.uv)worldUV(g,o.uv,o.swap);
+  const me=new THREE.Mesh(g,typeof m==='string'?M[m]:m);
+  me.castShadow=o.cast!==false;me.receiveShadow=true;cur.add(me);return me;
+ }
+ function front(pl,F,d,a0,a1,y0,y1,o={}){
+  const m=M[o.m||'mint'],gp=.15;a0+=gp;a1-=gp;y0+=gp;y1-=gp;
+  const t=2,B=F-d*t,W=a1-a0,Hh=y1-y0;
+  const fw=(o.plain||W<16||Hh<16)?0:Math.max(4,Math.min(6.5,Math.min(W,Hh)/6));
+  const part=(b0,b1,c0,c1,rec)=>{const f=F-d*rec,lo=Math.min(B,f),hi=Math.max(B,f);return pl==='x'?box(lo,hi,c0,c1,b0,b1,m):box(b0,b1,c0,c1,lo,hi,m)};
+  if(!fw){part(a0,a1,y0,y1,0);return}
+  part(a0,a1,y0,y0+fw,0);part(a0,a1,y1-fw,y1,0);part(a0,a0+fw,y0+fw,y1-fw,0);part(a1-fw,a1,y0+fw,y1-fw,0);
+  part(a0+fw,a1-fw,y0+fw,y1-fw,.7);
+ }
+ const P=(pl,F,d,off,a,y)=>pl==='x'?V(F+d*off,y,a):V(a,y,F+d*off);
+ function cyl(p1,p2,r,m='hw',cast=true){
+  const dir=V().subVectors(p2,p1),L=dir.length();
+  const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,16),M[m]);
+  me.position.copy(p1).addScaledVector(dir,.5);me.quaternion.setFromUnitVectors(V(0,1,0),dir.normalize());
+  me.castShadow=cast;cur.add(me);return me;
+ }
+ function sph(p,r,m='hw'){const s=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),M[m]);s.position.copy(p);s.castShadow=true;cur.add(s)}
+ function knob(pl,F,d,a,y){cyl(P(pl,F,d,0,a,y),P(pl,F,d,2,a,y),.55);sph(P(pl,F,d,2.6,a,y),1.5)}
+ function bar(pl,F,d,a,y0,y1,m='hw'){cyl(P(pl,F,d,3,a,y0),P(pl,F,d,3,a,y1),.65,m);cyl(P(pl,F,d,0,a,y0+2),P(pl,F,d,3,a,y0+2),.45,m);cyl(P(pl,F,d,0,a,y1-2),P(pl,F,d,3,a,y1-2),.45,m)}
+ function barH(pl,F,d,a0,a1,y,m='hw'){cyl(P(pl,F,d,3,a0,y),P(pl,F,d,3,a1,y),.65,m);cyl(P(pl,F,d,0,a0+2,y),P(pl,F,d,3,a0+2,y),.45,m);cyl(P(pl,F,d,0,a1-2,y),P(pl,F,d,3,a1-2,y),.45,m)}
+ function cup(pl,F,d,a,y,len=9.6){
+  const me=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,len,18,1,true,0,Math.PI),M.hw);
+  const n=pl==='x'?V(d,0,0):V(0,0,d),ax=pl==='x'?V(0,0,1):V(1,0,0),z=V().crossVectors(n,ax);
+  me.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(n,ax,z));me.position.copy(P(pl,F,d,0,a,y));me.castShadow=true;cur.add(me);
+ }
+
+ /* structure */
+ grp();
+ box(-25,0,0,H,150,795,'wall');
+ box(-25,230,0,H,765,795,'wall');box(330,420,0,H,765,795,'wall');box(230,330,210,H,765,795,'wall');
+ box(0,60,0,H,510,520,'wall');
+ box(175,185,0,H,595,765,'wall');
+ box(335,355,0,H,150,595,'wall');
+ box(0,335,-2,0,150,510,'parq',{uv:240});
+ box(0,420,-2,0,510,765,'floor',{uv:120});
+ box(231,329,0,209,765,769,'door');barH('z',765,-1,310,324,104,'steel');
+ const ce=new THREE.Mesh(new THREE.PlaneGeometry(420,645),M.ceil);ce.rotation.x=Math.PI/2;ce.position.set(210,H,472.5);ce.receiveShadow=true;cur.add(ce);
+
+ /* kitchen */
+ grp();
+ box(0,54,0,PL,520,711,'mint');box(0,175,0,PL,711,765,'mint');
+ box(55,57,12.3,13,522,709,'led',{cast:false});box(57,175,12.3,13,707,709,'led',{cast:false});
+ // V1 fridge column
+ box(0,58,PL,UT,520,580,'mint');box(0,60,UT,H,520,580,'mint');
+ front('x',60,1,520,580,PL,85);front('x',60,1,520,580,85,191);front('x',60,1,520,580,191,UM);front('x',60,1,520,580,UM,UT);
+ bar('x',60,1,575,60,80);bar('x',60,1,575,94,124);knob('x',60,1,550,197);knob('x',60,1,550,256);
+ // base bodies (left run, leaving the sink open)
+ box(0,58,PL,BT,580,631,'mint');box(0,58,PL,74,631,669,'mint');box(0,58,PL,BT,669,765,'mint');box(0,10,74,BT,631,669,'mint');box(54,58,74,BT,631,669,'mint');
+ // D1 dishwasher
+ front('x',60,1,580,625,PL,BT);cup('x',60,1,602.5,85);
+ // S1 sink base
+ front('x',60,1,625,675,PL,BT);knob('x',60,1,671,BT-6);
+ // K1 L-shaped corner unit: door on this wall, hinged at Z 675 (opens away from the corner), knob by the corner
+ front('x',60,1,675,705,PL,BT);knob('x',60,1,701,BT-6);box(58,60.05,PL+.15,BT-.15,674.7,675.3,'gap',{cast:false});
+ box(10,13,75,WT,631,669,'sink');box(51,54,75,WT,631,669,'sink');box(13,51,75,WT,631,634,'sink');box(13,51,75,WT,666,669,'sink');box(13,51,75,78,634,666,'sink');
+ box(7,57,WT,WT+.8,628,631,'sink');box(7,57,WT,WT+.8,669,672,'sink');box(7,10,WT,WT+.8,631,669,'sink');box(54,57,WT,WT+.8,631,669,'sink');
+ cyl(V(32,78,650),V(32,78.4,650),2.2,'steel');
+ cyl(V(3,WT,637),V(3,108,637),1.1);cyl(V(3,WT,663),V(3,108,663),1.1);cyl(V(3,108,635),V(3,108,665),.8);
+ cyl(V(3,108,650),V(3,124,650),1);cyl(V(3,124,650),V(22,124,650),.85);cyl(V(22,124,650),V(22,118,650),.85);
+ cyl(V(3,108,637),V(3,113,637),.5);cyl(V(3,108,663),V(3,113,663),.5);sph(V(3,113.5,637),1.2);sph(V(3,113.5,663),1.2);
+ // left worktop
+ const ow={uv:120,swap:true};
+ box(0,62,BT,WT,580,631,'oak',ow);box(0,62,BT,WT,669,765,'oak',ow);box(0,10,BT,WT,631,669,'oak',ow);box(54,62,BT,WT,631,669,'oak',ow);
+ // bottom run
+ box(58,175,PL,BT,707,765,'mint');
+ front('z',705,-1,60,65,PL,BT,{plain:1});
+ // K1 L-shaped corner unit: door on this wall, hinged at X 105 (opens away from the corner), knob by the corner
+ front('z',705,-1,65,105,PL,BT);knob('z',705,-1,69,BT-6);
+ box(104.7,105.3,PL+.15,BT-.15,704.95,707,'gap',{cast:false});box(64.7,65.3,PL+.15,BT-.15,704.95,707,'gap',{cast:false});[42,72].forEach(y=>box(105.15,174.85,y-.3,y+.3,704.95,707,'gap',{cast:false}));
+ // P1: three 70 cm drawers under the hob
+ front('z',705,-1,105,175,72,BT);front('z',705,-1,105,175,42,72);front('z',705,-1,105,175,PL,42);
+ cup('z',705,-1,140,86);cup('z',705,-1,140,66);cup('z',705,-1,140,36);
+ // induction hob: bridge zone on the left, two round zones on the right, touch controls in front
+ box(115.5,174.5,WT,WT+.6,709,761,'black');
+ [[131,746,10],[131,725,8]].forEach(([x,z,r])=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,.25,6,40),M.ring);t.rotation.x=Math.PI/2;t.position.set(x,WT+.62,z);cur.add(t)});
+ const hl=(x0,z0,x1,z1)=>{const dx=x1-x0,dz=z1-z0,m=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(dx,dz),.05,.3),M.ring);m.position.set((x0+x1)/2,WT+.63,(z0+z1)/2);m.rotation.y=Math.atan2(-dz,dx);cur.add(m)};
+ [[149,716,149,713],[149,713,171,713],[171,713,171,716],[149,754,149,757],[149,757,171,757],[171,754,171,757],[160,722,160,748],[155,718,160,722],[165,718,160,722],[155,752,160,748],[165,752,160,748]].forEach(a=>hl(...a));
+ [[121,712.5],[125,712.5],[136,712.5],[140,712.5]].forEach(([x,z])=>box(x-.6,x+.6,WT+.6,WT+.66,z-.9,z+.9,'red'));
+ box(62,175,BT,WT,703,765,'oak',{uv:120});
+ // backsplash
+ box(0,.8,WT,UB,580,765,'tile',{uv:60});box(.8,175,WT,UB,764.2,765,'tile',{uv:60});box(174.2,175,WT,UB,703,764.2,'tile',{uv:60});
+ // uppers, left wall
+ box(0,33,UB,UT,580,730,'mint');box(0,35,UT,H,580,730,'mint');
+ // G4 (wall seen from the living room): full-height glass display cabinet, black aluminium frame with a 2 x 4 grid, oak interior;
+ // top row in frosted glass, the hood duct runs behind it
+ const vitrine=(a0,a1)=>{
+  const y0=UB+.15,y1=UT-.15,x0=a0+.15,x1=a1-.15,f=3,m=1.5,xc=(a0+a1)/2,hy=(y1-y0-2*f)/4,ou={uv:60};
+  box(a0,a1,UB,UT,764,765,'oak',ou);box(a0,a1,UB,UB+1,732,765,'mint');box(a0+1.8,a1-1.8,UB+1,UB+1.8,732,764,'oak',ou);box(a0,a1,UT-1.8,UT,732,764,'oak',ou);
+  box(a0,a0+1.8,UB+1,UT-1.8,732,764,'oak',ou);box(a1-1.8,a1,UB+1,UT-1.8,732,764,'oak',ou);
+  box(x0,x1,y0,y0+f,730,732,'frame');box(x0,x1,y1-f,y1,730,732,'frame');box(x0,x0+f,y0+f,y1-f,730,732,'frame');box(x1-f,x1,y0+f,y1-f,730,732,'frame');
+  box(xc-m/2,xc+m/2,y0+f,y1-f,730,731.5,'frame');
+  const sh=[1,2,3].map(i=>y0+f+hy*i);
+  sh.forEach(y=>{box(x0+f,x1-f,y-m/2,y+m/2,730,731.5,'frame');box(a0+1.8,a1-1.8,y-.9,y+.9,733,764,'oak',ou)});
+  box(x0+f,x1-f,y0+f,sh[2]-m/2,730.8,731.1,'pane',{cast:false});
+  box(x0+f,x1-f,sh[2]+m/2,y1-f,730.8,731.1,'frost',{cast:false});
+  box(a0+3,a1-3,sh[2]-1.3,sh[2]-.9,735,743,'led',{cast:false});
+  const b=[UB+1.8,sh[0]+.9,sh[1]+.9];
+  [[0,77,9,3],[0,102,3.4,8],[0,94,2.8,5],[1,77,6.5,5],[1,104,3.6,7],[1,95,3.6,7],[2,77,4,9],[2,103,3.2,11],[2,94,3.2,8]].forEach(([r,x,rad,h])=>{const k=(a1-a0-6)/44,xx=a0+(x-65)*k;cyl(V(xx,b[r],748),V(xx,b[r]+h,748),rad*k,'cer')});
+ };
+ // G1 45 over D1, G2 80 over S1, G3 corner L unit (bi-fold leaves 25 + 30, knob on the leaf at the hallway wall)
+ [[580,625,621],[625,665,661],[665,705,669],[705,730,0]].forEach(([a,b,k])=>{front('x',35,1,a,b,UB,UM);front('x',35,1,a,b,UM,UT);if(k){knob('x',35,1,k,UB+6);knob('x',35,1,k,UM+6)}});
+ box(28,31,UB-.4,UB,582,728,'led',{cast:false});
+ // uppers, wall to the building corridor
+ box(0,65,UB,UT,732,765,'mint');box(105,175,UB,UT,732,765,'mint');box(0,175,UT,H,730,765,'mint');
+ front('z',730,-1,0,35,UB,UT,{plain:1});
+ front('z',730,-1,35,65,UB,UM);front('z',730,-1,35,65,UM,UT);knob('z',730,-1,61,UB+6);knob('z',730,-1,61,UM+6);
+ vitrine(65,105);knob('z',730,-1,66.5,UB+6);
+ // built-in hood: black glass panel in the bottom of N1, buttons at the front
+ box(118,172,UB-.5,UB,733,762,'black');
+ [139,142,145,148,151].forEach(x=>box(x-.5,x+.5,UB-.56,UB-.5,736,737,'ring'));
+ front('z',730,-1,105,175,UB,UM);front('z',730,-1,105,175,UM,UT);knob('z',730,-1,140,UB+6);knob('z',730,-1,140,UM+6);
+ box(35,105,UB-.4,UB,733,736,'led',{cast:false});
+ [135,155].forEach(x=>{const m=new THREE.Mesh(new THREE.CircleGeometry(2.6,24),M.led);m.rotation.x=Math.PI/2;m.position.set(x,UB-.55,745);cur.add(m)});
+ // ceiling lamps
+ [[95,575],[110,668]].forEach(([x,z])=>{cyl(V(x,H-9,z),V(x,H,z),5,'lamp',false);const m=new THREE.Mesh(new THREE.CircleGeometry(3.8,24),M.glow);m.rotation.x=Math.PI/2;m.position.set(x,H-9.05,z);cur.add(m)});
+
+ /* O1 narrow pull-out larder and V2 oven + microwave column in the 85 cm opening: front flush with the partition, 50 cm into the hallway, 10 cm proud of the hallway wardrobe */
+ grp();
+ box(181,235,0,PL,510,595,'mint');box(177,235,PL,UT,510,595,'mint');box(175,235,UT,H,510,595,'mint');
+ front('x',175,-1,510,535,PL,178);bar('x',175,-1,522.5,95,135);
+ front('x',175,-1,535,595,PL,46.5);front('x',175,-1,535,595,46.5,80);cup('x',175,-1,565,41);cup('x',175,-1,565,74.5);
+ box(174.6,177.4,80.2,139.8,535.3,594.7,'black');box(174.4,174.6,87,122,541,589,'glass');
+ box(174.3,174.6,130.6,130.9,535.6,594.4,'dark');barH('x',174.6,-1,538,592,128.2,'dark');
+ cyl(V(174.6,135.3,548),V(172.6,135.3,548),1.9,'dark');cyl(V(174.6,135.3,582),V(172.6,135.3,582),1.9,'dark');
+ box(174.4,174.6,134.6,136.4,561.5,568.5,'disp');
+ box(174.6,177.4,140.2,177.8,535.3,594.7,'black');box(174.4,174.6,145,173,539,574,'glass');
+ box(174.4,174.6,166,168,582,589,'disp');cyl(V(174.6,155,585.5),V(172.8,155,585.5),1.7,'dark');
+ // across O1 and V2 above the microwave: an 85 cm lift-up flap (178-250), then a two-door top cabinet at the height of the other top cabinets (250-287)
+ front('x',175,-1,510,595,178,UM);knob('x',175,-1,552.5,184);
+ front('x',175,-1,510,552.5,UM,UT);front('x',175,-1,552.5,595,UM,UT);knob('x',175,-1,548.5,UM+6);knob('x',175,-1,556.5,UM+6);
+ box(174.95,177,177.7,178.3,510.15,594.85,'gap',{cast:false});box(174.95,177,UM-.3,UM+.3,510.15,594.85,'gap',{cast:false});box(174.95,177,UM+.15,UT-.15,552.2,552.8,'gap',{cast:false});
+ [530,552.5,575].forEach(z=>{cyl(V(235,170,z),V(240,173,z),.6);sph(V(240.5,173.4,z),1.2)});
+ /* hallway along the partition, 10 cm behind the back of V2: H1 two-door wardrobe (Z 595-680) and H2 bench niche with a mirror (Z 680-765), 85 cm each */
+ box(185,219,0,PL,595,680,'mint');box(185,223,PL,UT,595,680,'mint');box(185,225,UT,H,595,765,'mint');
+ [[595,637.5],[637.5,680]].forEach(([a,b])=>{front('x',225,1,a,b,PL,UM);front('x',225,1,a,b,UM,UT)});
+ bar('x',225,1,629,85,145);bar('x',225,1,646,85,145);knob('x',225,1,633.5,UM+6);knob('x',225,1,641.5,UM+6);
+ box(223,225.05,PL+.15,UT-.15,637.2,637.8,'gap',{cast:false});
+ box(185,223,UM,UT,680,765,'mint');box(185,225,UM-2,UM,680,765,'mint');
+ [[680,722.5],[722.5,765]].forEach(([a,b])=>front('x',225,1,a,b,UM,UT));knob('x',225,1,718.5,UM+6);knob('x',225,1,726.5,UM+6);box(223,225.05,UM+.15,UT-.15,722.2,722.8,'gap',{cast:false});
+ box(185,219,0,PL,680,765,'mint');box(185,223,PL,45,680,765,'mint');
+ front('x',225,1,680,765,PL,45);
+ // lift-up oak seat (lid hinged at the back), 2 cm overhang and a finger groove in the front edge
+ box(185,227,45,49,680,765,'oak',{uv:120,swap:true});box(226.95,227.05,45.6,47.4,712.5,732.5,'gap',{cast:false});
+ box(185,187,49,UM-2,680,765,'mint');box(185,225,49,UM-2,763,765,'mint');
+ box(187,187.4,95,235,687,757,'mirror',{cast:false});
+ box(188,190,UM-2.4,UM-2,685,760,'led',{cast:false});
+
+ /* lights */
+ const hemi=new THREE.HemisphereLight(0xfff8ec,0xcdb796,.45);S.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff0dc,.95);sun.position.set(260,250,-250);sun.target.position.set(80,60,700);S.add(sun,sun.target);
+ sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-380,right:380,top:380,bottom:-380,near:50,far:1700});sun.shadow.bias=-.0004;sun.shadow.normalBias=.6;
+ const spots=[[95,575],[110,668]].map(([x,z])=>{const l=new THREE.SpotLight(0xffd6a6,0,520,.85,.75,1.2);l.position.set(x,H-10,z);l.target.position.set(x,0,z);l.shadow.mapSize.set(512,512);l.shadow.bias=-.0006;S.add(l,l.target);return l});
+ const unders=[[30,600],[30,660],[30,715],[50,736],[90,736]].map(([x,z])=>{const l=new THREE.PointLight(0xffe0b8,0,95,1.6);l.position.set(x,UB-3,z);S.add(l);return l});
+ const hoodL=new THREE.SpotLight(0xfff0dc,0,150,.9,.5,1.5);hoodL.position.set(145,UB-1,745);hoodL.target.position.set(145,0,738);S.add(hoodL,hoodL.target);
+ const plinthL=[[70,5,560],[70,5,660],[120,5,722]].map(p=>{const l=new THREE.PointLight(0xffc98a,0,80,1.8);l.position.set(...p);S.add(l);return l});
+ const vitL=new THREE.PointLight(0xffd6a0,0,60,1.6);vitL.position.set(85,205,748);S.add(vitL);
+ const nicheL=new THREE.PointLight(0xffe0b8,0,130,1.6);nicheL.position.set(205,240,722);S.add(nicheL);
+
+ const draw=()=>R.render(S,cam);
+ ctl.addEventListener('change',draw);
+ function mode(ev){
+  hemi.intensity=ev?.06:.32;sun.intensity=ev?0:.9;
+  spots.forEach(l=>{l.intensity=ev?1.15:0;l.castShadow=ev});
+  unders.forEach(l=>l.intensity=ev?.6:.18);
+  hoodL.intensity=ev?.55:0;plinthL.forEach(l=>l.intensity=ev?.4:0);vitL.intensity=ev?.8:0;nicheL.intensity=ev?.7:0;
+  M.led.emissiveIntensity=ev?2.2:.8;M.glow.emissiveIntensity=ev?2.6:.2;
+  for(const k in M)if(k!=='led'&&k!=='glow')M[k].envMapIntensity=ev?.1:.42;M.mirror.envMapIntensity=ev?.3:.9;
+  S.background.set(ev?0x1b1e1d:0xe7e2d8);R.toneMappingExposure=ev?1.2:.95;
+  draw();
+ }
+ const VW={boravak:[V(128,160,300),V(90,128,700)],presjek:[V(330,560,420),V(75,95,680)],hodnik:[V(520,145,690),V(205,140,672)],sudoper:[V(168,158,655),V(0,120,645)],ploca:[V(100,162,522),V(118,112,765)],odozgo:[V(110,640,612),V(110,0,640)],kolona:[V(40,150,650),V(175,118,560)]};
+ let anim=0;
+ function go(k,instant){
+  const [p,t]=VW[k];cancelAnimationFrame(anim);
+  if(instant||reduce){cam.position.copy(p);ctl.target.copy(t);ctl.update();draw();return}
+  const p0=cam.position.clone(),t0=ctl.target.clone(),s0=performance.now();
+  const step=n=>{let u=Math.min(1,(n-s0)/850);u=u<.5?2*u*u:1-((-2*u+2)**2)/2;cam.position.lerpVectors(p0,p,u);ctl.target.lerpVectors(t0,t,u);ctl.update();draw();if(u<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+ }
+ const ro=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()});
+ ro.observe(host);
+ mode(false);go('boravak',true);
+ return{go,mode,front:h=>{M.mint.color.set(h);draw()}};
+}
+
+let api=null;
+try{
+ if(!window.THREE||!THREE.OrbitControls)throw new Error('three');
+ api=init3D();$('msg').remove();
+}catch(e){$('msg').textContent='3D prikaz nije dostupan u ovom pregledaču. Tlocrt i izgledi su ispod.';console.error(e)}
+
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ if(api)api.go(b.dataset.v);
+}));
+const cP=$('cPick'),cH=$('cHex'),root=document.documentElement;
+function applyFront(h){root.style.setProperty('--front',h);cP.value=h.toLowerCase();cH.removeAttribute('aria-invalid');if(api)api.front(h)}
+cP.addEventListener('input',()=>{cH.value=cP.value;applyFront(cP.value)});
+cH.addEventListener('input',()=>{let v=cH.value.trim();if(v&&v[0]!=='#')v='#'+v;if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)){if(v.length===4)v='#'+[...v.slice(1)].map(c=>c+c).join('');applyFront(v)}else cH.setAttribute('aria-invalid','true')});
+$('cReset').addEventListener('click',()=>{cH.value='#a6d1bc';applyFront('#a6d1bc')});
+$('tEve').addEventListener('click',e=>{st.eve=!st.eve;e.currentTarget.setAttribute('aria-pressed',String(st.eve));if(api)api.mode(st.eve)});
+}
+</script>
+</body>
+</html>
